@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Blueprint Agency — Business Postcard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  gap: 40px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.label {
+  color: #444;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Postcard wrapper — standard 6x4 inches ratio */
+.postcard {
+  width: 720px;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+}
+
+/* ============ FRONT ============ */
+.front {
+  background: #0d0d0d;
+}
+
+/* Noise texture overlay */
+.front::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4; pointer-events: none; z-index: 1;
+}
+
+/* Blue diagonal accent */
+.front-diagonal {
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 340px; height: 340px;
+  background: linear-gradient(135deg, #1a3a5c 0%, #0e2040 60%, transparent 100%);
+  clip-path: polygon(100% 0%, 100% 100%, 30% 100%, 0% 0%);
+  z-index: 0;
+}
+
+.front-diagonal-2 {
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 220px; height: 160px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+  clip-path: polygon(0% 100%, 100% 100%, 100% 40%, 0% 0%);
+  border-top: 1px solid #222;
+  z-index: 0;
+}
+
+/* Grid lines */
+.front-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+}
+
+/* Blue accent line */
+.front-accent-line {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #2a6cb0 0%, #1a4a80 50%, transparent 100%);
+  z-index: 2;
+}
+
+.front-content {
+  position: relative; z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 52px 40px 56px;
+}
+
+.front-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.logo-block {}
+.logo-main {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 13px;
+  letter-spacing: 6px;
+  color: #2a7be4;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.logo-sub {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: #ffffff;
+  line-height: 1;
+}
+.logo-tag {
+  font-size: 7px;
+  letter-spacing: 3px;
+  color: #555;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.front-badge {
+  width: 64px; height: 64px;
+  border: 1.5px solid #2a6cb0;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+  position: relative;
+}
+.front-badge::before {
+  content: '';
+  position: absolute; inset: 4px;
+  border: 0.5px solid rgba(42,108,176,0.3);
+  border-radius: 50%;
+}
+.front-badge-num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 22px; color: #fff; line-height: 1;
+}
+.front-badge-label {
+  font-size: 5.5px; letter-spacing: 2px;
+  color: #2a7be4; text-transform: uppercase; font-weight: 700;
+  text-align: center; line-height: 1.3;
+}
+
+/* Main hero text */
+.front-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.front-hero-eyebrow {
+  font-size: 9px; letter-spacing: 5px;
+  color: #2a7be4; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.front-hero-eyebrow::before {
+  content: '';
+  width: 20px; height: 1px; background: #2a7be4;
+}
+
+.front-hero-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 80px;
+  line-height: 0.88;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.front-hero-title .accent {
+  color: #2a7be4;
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 86px;
+}
+
+.front-hero-sub {
+  font-size: 10px; letter-spacing: 3px;
+  color: #666; text-transform: uppercase;
+  font-weight: 600; margin-top: 14px;
+}
+
+/* Services row */
+.front-services {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid #1f1f1f;
+  padding-top: 20px;
+}
+.service-item {
+  flex: 1;
+  padding-right: 20px;
+  border-right: 1px solid #1f1f1f;
+  margin-right: 20px;
+}
+.service-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.service-dot {
+  width: 6px; height: 6px;
+  background: #2a7be4; border-radius: 50%;
+  margin-bottom: 6px;
+}
+.service-name {
+  font-size: 8px; letter-spacing: 2px;
+  color: #aaa; text-transform: uppercase;
+  font-weight: 700; line-height: 1.4;
+}
+
+/* Contact strip */
+.front-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.contact-item {
+  font-size: 9px;
+  color: #555; letter-spacing: 1px;
+  font-weight: 400;
+}
+.contact-item span { color: #888; }
+.front-cta {
+  background: #2a6cb0;
+  color: #fff;
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 2px;
+}
+
+/* ============ BACK ============ */
+.back {
+  background: #f0ede8;
+}
+
+.back-left-band {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 280px;
+  background: #0d0d0d;
+  z-index: 0;
+}
+
+/* Diagonal cut between left and right */
+.back-cut {
+  position: absolute;
+  left: 238px; top: 0; bottom: 0;
+  width: 80px;
+  background: #f0ede8;
+  clip-path: polygon(40% 0%, 100% 0%, 100% 100%, 0% 100%);
+  z-index: 1;
+}
+
+/* Blue accent on dark side */
+.back-blue-band {
+  position: absolute;
+  left: 0; top: 0;
+  width: 280px; height: 4px;
+  background: linear-gradient(90deg, #2a6cb0, #1a4a80);
+  z-index: 2;
+}
+
+.back-grid {
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 280px;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 1;
+}
+
+.back-content {
+  position: relative; z-index: 3;
+  height: 100%;
+  display: flex;
+}
+
+/* Left dark panel */
+.back-left {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.back-logo-block {}
+.back-logo-main {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 11px; letter-spacing: 5px;
+  color: #2a7be4; margin-bottom: 2px;
+}
+.back-logo-sub {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 19px; letter-spacing: 3px;
+  color: #fff; line-height: 1;
+}
+.back-logo-agency {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 19px; letter-spacing: 3px;
+  color: #fff; line-height: 1;
+}
+.back-divider {
+  width: 24px; height: 2px;
+  background: #2a6cb0;
+  margin: 12px 0;
+}
+.back-tagline {
+  font-size: 10px; line-height: 1.8;
+  color: #666; font-weight: 300;
+  font-style: italic;
+  font-family: 'DM Serif Display', serif;
+}
+
+.back-contact-block {}
+.back-contact-label {
+  font-size: 7px; letter-spacing: 4px;
+  color: #2a7be4; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 12px;
+}
+.back-contact-row {
+  display: flex; align-items: flex-start;
+  gap: 10px; margin-bottom: 9px;
+}
+.back-contact-icon {
+  width: 16px; height: 16px;
+  border: 1px solid #2a6cb0;
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; flex-shrink: 0;
+  margin-top: 1px;
+}
+.back-contact-text {
+  font-size: 9px; color: #999;
+  line-height: 1.5; font-weight: 400;
+}
+.back-contact-text strong { color: #ccc; font-weight: 600; display: block; font-size: 8px; letter-spacing: 1px; }
+
+.back-social {
+  display: flex; gap: 8px; margin-top: 16px;
+}
+.back-social-btn {
+  width: 26px; height: 26px;
+  border: 1px solid #222;
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #666;
+  font-weight: 700;
+}
+
+/* Right light panel */
+.back-right {
+  flex: 1;
+  padding: 36px 36px 36px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.back-services-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 11px; letter-spacing: 5px;
+  color: #999; margin-bottom: 16px;
+}
+
+.back-service-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.back-service-row {
+  display: flex; align-items: center; gap: 12px;
+}
+.back-service-num {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 20px; color: #ddd; line-height: 1;
+  width: 24px; flex-shrink: 0;
+}
+.back-service-name {
+  font-size: 12px; font-weight: 700;
+  color: #1a1a1a; letter-spacing: 1px;
+}
+.back-service-desc {
+  font-size: 8px; color: #999;
+  letter-spacing: 1px; font-weight: 400;
+}
+.back-service-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, #ddd, transparent);
+  margin-left: 4px;
+}
+
+/* Stamp area */
+.back-stamp-area {
+  border: 1px dashed #bbb;
+  border-radius: 3px;
+  padding: 12px 16px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.back-stamp-label {
+  font-size: 7px; letter-spacing: 3px;
+  color: #bbb; text-transform: uppercase; font-weight: 600;
+}
+.back-stamp-lines {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-top: 10px;
+}
+.back-stamp-line {
+  height: 1px; background: #ccc; border-radius: 1px;
+}
+.back-stamp-line:last-child { width: 60%; }
+
+.back-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid #ddd;
+  padding-top: 14px;
+}
+.back-website {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 13px; letter-spacing: 3px;
+  color: #2a6cb0;
+}
+.back-qr {
+  width: 52px; height: 52px;
+  border: 1px solid #ccc; border-radius: 2px;
+  display: grid; grid-template-columns: repeat(7,1fr);
+  gap: 2px; padding: 4px;
+  background: #fff;
+}
+.qr-cell {
+  background: #1a1a1a; border-radius: 1px;
+}
+.qr-cell.empty { background: transparent; }
+</style>
+</head>
+<body>
+
+<div class="label">FRONT</div>
+
+<!-- ===== POSTCARD FRONT ===== -->
+<div class="postcard front">
+  <div class="front-diagonal"></div>
+  <div class="front-diagonal-2"></div>
+  <div class="front-grid"></div>
+  <div class="front-accent-line"></div>
+
+  <div class="front-content">
+    <div class="front-top">
+      <div class="logo-block">
+        <div class="logo-main">Creative</div>
+        <div class="logo-sub">Blueprint</div>
+        <div class="logo-tag">Agency, LLC</div>
+      </div>
+      <div class="front-badge">
+        <div class="front-badge-num">7+</div>
+        <div class="front-badge-label">Years of<br>Experience</div>
+      </div>
+    </div>
+
+    <div class="front-hero">
+      <div class="front-hero-eyebrow">Bold. Creative. Inspiring.</div>
+      <div class="front-hero-title">
+        We Build<br>
+        <span class="accent">Brands</span><br>
+        That Last
+      </div>
+      <div class="front-hero-sub">Cutting-Edge Design Studio · Charlotte Region, NC</div>
+    </div>
+
+    <div>
+      <div class="front-services">
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div class="service-name">Branding &amp;<br>Identity</div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div class="service-name">Graphic<br>Design</div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div class="service-name">Website<br>Development</div>
+        </div>
+        <div class="service-item">
+          <div class="service-dot"></div>
+          <div class="service-name">Digital<br>Marketing</div>
+        </div>
+      </div>
+      <div class="front-contact">
+        <div class="contact-item"><span>✉</span> &nbsp;admin@creativeblueprintagency.com</div>
+        <div class="contact-item"><span>🌐</span> &nbsp;creativeblueprintagency.com</div>
+        <div class="front-cta">Get Started</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="label" style="margin-top:20px;">BACK</div>
+
+<!-- ===== POSTCARD BACK ===== -->
+<div class="postcard back">
+  <div class="back-left-band"></div>
+  <div class="back-grid"></div>
+  <div class="back-cut"></div>
+  <div class="back-blue-band"></div>
+
+  <div class="back-content">
+
+    <!-- LEFT DARK PANEL -->
+    <div class="back-left">
+      <div class="back-logo-block">
+        <div class="back-logo-main">Creative</div>
+        <div class="back-logo-sub">Blueprint</div>
+        <div class="back-logo-agency">Agency</div>
+        <div class="back-divider"></div>
+        <div class="back-tagline">"A cutting-edge design studio dedicated to creativity and individuality."</div>
+      </div>
+
+      <div class="back-contact-block">
+        <div class="back-contact-label">Contact Us</div>
+        <div class="back-contact-row">
+          <div class="back-contact-icon">✉</div>
+          <div class="back-contact-text">
+            <strong>Email</strong>
+            admin@creativeblueprintagency.com
+          </div>
+        </div>
+        <div class="back-contact-row">
+          <div class="back-contact-icon">🌐</div>
+          <div class="back-contact-text">
+            <strong>Website</strong>
+            creativeblueprintagency.com
+          </div>
+        </div>
+        <div class="back-contact-row">
+          <div class="back-contact-icon">📍</div>
+          <div class="back-contact-text">
+            <strong>Location</strong>
+            Gaston County Region, NC
+          </div>
+        </div>
+        <div class="back-social">
+          <div class="back-social-btn">ig</div>
+          <div class="back-social-btn">in</div>
+          <div class="back-social-btn">fb</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT LIGHT PANEL -->
+    <div class="back-right">
+      <div>
+        <div class="back-services-title">What We Offer</div>
+        <div class="back-service-list">
+          <div class="back-service-row">
+            <div class="back-service-num">01</div>
+            <div>
+              <div class="back-service-name">Branding & Identity</div>
+              <div class="back-service-desc">Logos, brand systems, visual identity</div>
+            </div>
+            <div class="back-service-line"></div>
+          </div>
+          <div class="back-service-row">
+            <div class="back-service-num">02</div>
+            <div>
+              <div class="back-service-name">Graphic Design</div>
+              <div class="back-service-desc">Print, digital, marketing collateral</div>
+            </div>
+            <div class="back-service-line"></div>
+          </div>
+          <div class="back-service-row">
+            <div class="back-service-num">03</div>
+            <div>
+              <div class="back-service-name">Website Development</div>
+              <div class="back-service-desc">Custom sites, UI/UX, web experiences</div>
+            </div>
+            <div class="back-service-line"></div>
+          </div>
+          <div class="back-service-row">
+            <div class="back-service-num">04</div>
+            <div>
+              <div class="back-service-name">Digital Marketing</div>
+              <div class="back-service-desc">Social media, ads, growth strategy</div>
+            </div>
+            <div class="back-service-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="back-stamp-area">
+        <div class="back-stamp-label">Mailing Address</div>
+        <div class="back-stamp-lines">
+          <div class="back-stamp-line"></div>
+          <div class="back-stamp-line"></div>
+          <div class="back-stamp-line"></div>
+        </div>
+      </div>
+
+      <div class="back-bottom">
+        <div>
+          <div class="back-website">creativeblueprintagency.com</div>
+          <div style="font-size:8px;color:#aaa;letter-spacing:2px;margin-top:3px;font-weight:600;">TRANSFORMING CONCEPTS INTO MASTERPIECES</div>
+        </div>
+        <!-- Simulated QR code -->
+        <div class="back-qr">
+          <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+          <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
+          <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
+          <div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div>
+          <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
+          <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
+          <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
